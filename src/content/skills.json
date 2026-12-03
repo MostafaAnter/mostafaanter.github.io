@@ -17,15 +17,22 @@
         "Multi-Module Architecture",
         "Modularization",
         "XML",
-        "Android SDK"
+        "Android SDK",
+        "ViewModel",
+        "LiveData",
+        "Kotlin Coroutines",
+        "Flow / StateFlow",
+        "Room",
+        "Google Play Billing"
       ]
     },
     {
       "id": "libs",
       "name": "Frameworks & Libraries",
       "items": [
-        "Dagger Hilt",
+        "Dependency Injection (Dagger Hilt)",
         "Retrofit",
+        "REST APIs",
         "RxJava",
         "GraphQL",
         "Firebase",
@@ -37,9 +44,14 @@
       "id": "sdks",
       "name": "SDKs & Platforms",
       "items": [
-        "Adobe SDKs",
         "mParticle",
         "Braze",
+        "MoEngage",
+        "Amplitude",
+        "AppsFlyer",
+        "Hightouch",
+        "New Relic",
+        "Adobe Analytics",
         "Server-Driven UI (SDUI)"
       ]
     },
@@ -51,7 +63,10 @@
         "Gradle",
         "Git & GitHub",
         "Jenkins",
-        "TDD"
+        "TDD",
+        "Unit & UI testing",
+        "ProGuard / R8",
+        "Jira"
       ]
     },
     {

@@ -68,7 +68,7 @@ The repo root still has the OLD files (`index.html`, `app-ads.txt`, `contact/`).
 
 ## 6. How to update things
 
-**Edit text / add a job:** edit `src/content/experience.json` (newest first). Keep the owner's rule: **each job ends when the next one starts** (no overlaps). Optional `product` object adds a Google Play button; only add it for apps still on the store.
+**Edit text / add a job:** edit `src/content/experience.json` (newest first). Use the true dates from the resume; labelled overlaps are fine, do not shift dates to remove them. Optional `product` object adds a Google Play button; only add it for apps still on the store.
 
 **Add a certificate:**
 1. Put the original in `assets/originals/`. For a PDF, render page 1: `swift scripts/render-pdf.swift in.pdf assets/work/name.png 3`.
@@ -87,7 +87,7 @@ The repo root still has the OLD files (`index.html`, `app-ads.txt`, `contact/`).
 ## 7. Content decisions already made
 
 - **Company:** "The Weather Company" (brand: The Weather Channel). Title: Senior Android Engineer.
-- **Timeline (reconciled, owner-approved):** TWC Sep 2024–present · La3eb Android Lead Apr 2023–Sep 2024 · La3eb Senior Feb 2022–Apr 2023 · WeVenture Aug 2021–Feb 2022 · Umoja Oct 2020–Aug 2021 · KLLIQ Apr 2020–Oct 2020 · LivePlus Oct 2017–Apr 2020 · MAL Study Group Leader Sep 2016–Feb 2017 · LocName 2015–Jan 2016 · Freelancer.com Jan 2014–2015. Resume dates differ for WeVenture, Umoja and KLLIQ; the owner chose the continuous version.
+- **Timeline (matches the resume; confirmed true by the owner on 2026-12-03):** TWC Sep 2024–Dec 2026 (contract via Andela; title Senior Mobile Engineer (Android)) · La3eb Android Lead Apr 2023–Sep 2024 · La3eb Senior Feb 2022–Apr 2023 · WeVenture Aug 2021–Jan 2022 (full-time contract) · Umoja Oct 2020–Dec 2021 (part-time contract) · KLLIQ Apr 2020–Mar 2021 (full-time contract) · LivePlus Oct 2017–Feb 2020 · MAL Study Group Leader Sep 2016–Feb 2017 · LocName 2015–Jan 2016 · Freelancer.com Jan 2014–2015. Overlaps are real and are labelled by contract type. The earlier 'continuous, no-overlap' timeline was replaced because it did not match the resume or employers' records.
 - **Unconfirmed months:** LocName start (2015-01) and Freelancer end (2015-01) are placeholders; LinkedIn only gives the year.
 - **Play Store:** only two live links: TWC `com.weather.Weather` and La3eb `com.mecl.la3eb`. All other apps were removed from the store; every blog Play link returned 404 and is intentionally NOT used.
 - **Blog = freelance work, not company work.** Projects are labelled "Freelance" (27) or "Udacity Nanodegree" learning projects (6). Posts for KLLIQ, LIVE PLUS and LocName share names with employers; they are shown as freelance without a company label (owner's instruction). Re-confirm if this is ever questioned.

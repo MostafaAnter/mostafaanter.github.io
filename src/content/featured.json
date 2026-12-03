@@ -4,10 +4,10 @@
     {
       "id": "twc",
       "title": "The Weather Channel",
-      "meta": "The Weather Company · 2024 – now",
+      "meta": "The Weather Company · 2024 – 2026",
       "problem": "Serve 100M+ users with hurricane tracking, radar and live weather updates.",
-      "role": "Senior Android Engineer, working with product, design and backend. Code reviews, architecture decisions and mentoring.",
-      "built": "Server-driven UI (SDUI) screens, Adobe and analytics SDK integrations for personalization and safety tools, advanced concurrency, and test-driven development.",
+      "role": "Senior Mobile Engineer (Android), contract via Andela, working with product, design and backend. Code reviews, architecture decisions and mentoring.",
+      "built": "Server-driven UI (SDUI) screens; analytics, identity and privacy features across mParticle, Braze, MoEngage, Amplitude and Hightouch; the mParticle to twcID/Hightouch migration; advanced concurrency; and test-driven development.",
       "impact": [
         "Performance improved by 40% through advanced concurrency",
         "Feature-delivery flexibility up 60% with SDUI",
@@ -15,7 +15,7 @@
       ],
       "stack": [
         "SDUI",
-        "Adobe SDK",
+        "Analytics & identity SDKs",
         "Concurrency",
         "TDD"
       ],
