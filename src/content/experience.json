@@ -1,25 +1,26 @@
 {
-  "note": "Dates reconciled by owner rule: each job ends when the next starts. Differences from resume: WeVenture ends Feb 2022, Umoja ends Aug 2021, KLLIQ ends Oct 2020.",
+  "note": "Dates match the resume (confirmed true by owner, 2026-12-03). Overlaps are real and labelled: Umoja was a part-time contract running alongside KLLIQ and WeVenture (full-time contracts). Do not shift dates to avoid overlaps.",
   "roles": [
     {
       "id": "twc",
       "company": "The Weather Company",
       "brand": "The Weather Channel",
-      "title": "Senior Android Engineer",
+      "title": "Senior Mobile Engineer (Android)",
       "start": "2024-09",
-      "end": null,
-      "place": "Remote, US",
+      "end": "2026-12",
+      "place": "Remote, US · Contract via Andela",
       "bullets": [
-        "Collaborate with product, design and backend teams on weather apps serving 100M+ users",
-        "Improved performance by 40% using advanced concurrency",
-        "Ensure code quality through test-driven development (TDD)",
-        "Integrate Adobe and analytics SDKs for personalization",
-        "Use server-driven UI (SDUI) to boost feature delivery flexibility by 60%",
-        "Mentor junior developers and lead code reviews and architecture decisions"
+        "Owned the Android data, identity and marketing-technology layer of the flagship weather app (100M+ users), shipping 400+ merged pull requests over two years",
+        "Led the Android side of a multi-platform migration from mParticle to an in-house identity (twcID) and a Hightouch customer-data pipeline: feature-flagged, run in parallel with the legacy system, with event schemas aligned with iOS",
+        "Built event instrumentation across mParticle, Braze, MoEngage, Amplitude, AppsFlyer and Hightouch; fixed duplicate and dropped events and incorrect attribute types",
+        "Implemented privacy and compliance features: data-subject requests, consent and opt-out defaults, and removal of sensitive data from third-party platforms",
+        "Modernized the platform: ObjectBox to Room, Java 21, target API 35, Google Play Billing 8; removed the Adobe Analytics SDK",
+        "Improved performance by 40% using advanced concurrency; used server-driven UI (SDUI) to boost feature delivery flexibility by 60%",
+        "Adopted an AI-assisted development workflow (Cline); mentored junior developers and led architecture reviews"
       ],
       "product": {
         "name": "The Weather Channel",
-        "summary": "Hurricane tracking, radar and live weather updates built with SDUI; safety tools enhanced with Adobe SDK integrations.",
+        "summary": "Hurricane tracking, radar and live weather updates built with server-driven UI.",
         "play": "https://play.google.com/store/apps/details?id=com.weather.Weather"
       }
     },
@@ -35,6 +36,7 @@
         "Architected a modularized clean architecture",
         "Implemented CI/CD pipelines with Jenkins",
         "Integrated mParticle and Braze SDKs for engagement",
+        "Built social gaming and e-commerce features with GraphQL, RxJava and the Facebook SDK; wrote Groovy scripts for Gradle builds and Jenkins pipelines",
         "Improved development efficiency by 35% with new tools",
         "Mentored and coached team members; evaluated and recommended new technologies"
       ],
@@ -63,8 +65,8 @@
       "company": "WeVenture",
       "title": "Senior Android Engineer",
       "start": "2021-08",
-      "end": "2022-02",
-      "place": "Remote, Singapore",
+      "end": "2022-01",
+      "place": "Remote, Singapore · Full-time contract",
       "bullets": [
         "Defined the architecture and technology stack, with modularization",
         "Built automated testing frameworks with Jenkins CI/CD",
@@ -76,8 +78,8 @@
       "company": "Umoja",
       "title": "Android Lead",
       "start": "2020-10",
-      "end": "2021-08",
-      "place": "Remote, London",
+      "end": "2021-12",
+      "place": "Remote, London · Part-time contract",
       "bullets": [
         "Defined the mobile technical architecture and clean-code standards",
         "Planned agile sprints and development milestones",
@@ -86,11 +88,11 @@
     },
     {
       "id": "klliq",
-      "company": "KLLIQ",
+      "company": "KLLIQ LLC",
       "title": "Senior Android Engineer",
       "start": "2020-04",
-      "end": "2020-10",
-      "place": "Remote, Saudi Arabia",
+      "end": "2021-03",
+      "place": "Remote, Saudi Arabia · Full-time contract",
       "bullets": [
         "Designed scalable architecture for high-traffic apps",
         "Contributed to feature and product specifications in a multi-team setup",
@@ -102,7 +104,7 @@
       "company": "LivePlus",
       "title": "Android Engineer",
       "start": "2017-10",
-      "end": "2020-04",
+      "end": "2020-02",
       "place": "Egypt",
       "bullets": [
         "Developed and maintained Android apps",
@@ -153,10 +155,10 @@
   "education": [
     {
       "school": "Assiut University",
-      "degree": "B.Sc. Computers and Information, Computer Science",
+      "degree": "Bachelor of Computers and Information, Computer Science",
       "start": 2012,
       "end": 2016,
-      "note": "Resume: graduated Nov 2016"
+      "note": "2012 – 2016"
     }
   ]
 }
