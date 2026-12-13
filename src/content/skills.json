@@ -23,7 +23,8 @@
         "Kotlin Coroutines",
         "Flow / StateFlow",
         "Room",
-        "Google Play Billing"
+        "Google Play Billing",
+        "Kotlin Multiplatform (KMP)"
       ]
     },
     {
@@ -62,6 +63,7 @@
         "Android Studio",
         "Gradle",
         "Git & GitHub",
+        "GitHub Actions",
         "Jenkins",
         "TDD",
         "Unit & UI testing",

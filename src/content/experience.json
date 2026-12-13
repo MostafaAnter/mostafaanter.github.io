@@ -16,6 +16,8 @@
         "Implemented privacy and compliance features: data-subject requests, consent and opt-out defaults, and removal of sensitive data from third-party platforms",
         "Modernized the platform: ObjectBox to Room, Java 21, target API 35, Google Play Billing 8; removed the Adobe Analytics SDK",
         "Improved performance by 40% using advanced concurrency; used server-driven UI (SDUI) to boost feature delivery flexibility by 60%",
+        "Worked with Jenkins CI/CD and GitHub Actions, including the workflow that generates Hightouch data contracts",
+        "Used Kotlin Multiplatform to share business logic between the Android and iOS apps, reducing duplicated implementation across platforms",
         "Adopted an AI-assisted development workflow (Cline); mentored junior developers and led architecture reviews"
       ],
       "product": {
