@@ -1,9 +1,42 @@
 ---
 import { profile } from '../lib/content';
 const p = profile.portrait;
+
+// Decorative blurred Kotlin background. Generic example code (not from any employer); green = keywords, white = types, grey = the rest.
+const k = (t: string) => `<i class="k">${t}</i>`, ty = (t: string) => `<i class="t">${t}</i>`, st = (t: string) => `<i class="s">${t}</i>`;
+const codeLines = [
+  `${k('class')} ${ty('ProfileViewModel')}(`,
+  `    ${k('private val')} repo: ${ty('ProfileRepository')},`,
+  `    ${k('private val')} analytics: ${ty('Analytics')},`,
+  `) : ${ty('ViewModel')}() {`,
+  ``,
+  `    ${k('private val')} _state = ${ty('MutableStateFlow')}(${ty('UiState.Loading')})`,
+  `    ${k('val')} state: ${ty('StateFlow')}&lt;${ty('UiState')}&gt; = _state.asStateFlow()`,
+  ``,
+  `    ${k('fun')} load() = viewModelScope.launch {`,
+  `        repo.profile()`,
+  `            .map { ${ty('UiState.Ready')}(it) }`,
+  `            .catch { _state.value = ${ty('UiState.Error')}(it) }`,
+  `            .collect { _state.value = it }`,
+  `        analytics.track(${st('"profile_viewed"')})`,
+  `    }`,
+  `}`,
+  ``,
+  `@${ty('Composable')}`,
+  `${k('fun')} ProfileScreen(vm: ${ty('ProfileViewModel')} = hiltViewModel()) {`,
+  `    ${k('val')} state ${k('by')} vm.state.collectAsStateWithLifecycle()`,
+  `    ${k('when')} (${k('val')} s = state) {`,
+  `        ${k('is')} ${ty('UiState.Ready')} -> ProfileContent(s.profile)`,
+  `        ${k('is')} ${ty('UiState.Error')} -> RetryBanner(onRetry = vm::load)`,
+  `        ${ty('UiState.Loading')} -> ShimmerPlaceholder()`,
+  `    }`,
+  `}`,
+];
+const codeHtml = codeLines.join('\n');
 const stats = [['10+', 'years building Android'], ['100M+', 'users reached at The Weather Company'], ['8+', 'developers led']];
 ---
 <section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="code-bg" aria-hidden="true"><pre><code set:html={codeHtml} /></pre></div>
   <div class="wrap grid">
     <div class="copy">
       <p class="pill" data-hero><span class="dot" aria-hidden="true"></span>Open to senior Android and technical-lead roles</p>
@@ -70,6 +103,15 @@ const stats = [['10+', 'years building Android'], ['100M+', 'users reached at Th
   @keyframes ringspin { to { --a: 360deg; } }
   .frame { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .visual::before { animation: none; } }
+
+  /* Blurred Kotlin background: decorative, behind the photo, faded at the edges */
+  .code-bg { position: absolute; inset: 0 0 0 41%; z-index: 0; pointer-events: none; opacity: .9; filter: blur(2.2px); transition: filter .6s var(--ease), opacity .6s var(--ease);
+    -webkit-mask-image: radial-gradient(ellipse 85% 95% at 60% 52%, #000 45%, transparent 92%); mask-image: radial-gradient(ellipse 85% 95% at 60% 52%, #000 45%, transparent 92%); }
+  .code-bg pre { margin: 0; padding: 4.5rem 0 0 1.5rem; font: 500 1.05rem/1.8 var(--font-mono); color: color-mix(in srgb, var(--muted) 75%, transparent); white-space: pre; }
+  .code-bg i { font-style: normal; } .code-bg .k { color: var(--accent-text); } .code-bg .t { color: var(--text); } .code-bg .s { color: var(--accent-text); opacity: .8; }
+  .hero:has(.visual:hover) .code-bg { filter: blur(1px); }
+  @media (max-width: 880px) { .code-bg { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .code-bg { transition: none; } }
   @media (max-width: 880px) {
     .grid { grid-template-columns: 1fr; gap: var(--space-5); }
     /* phone: small photo on top so name, role and buttons fit on the first screen */
