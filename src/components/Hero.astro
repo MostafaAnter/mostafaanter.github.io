@@ -22,8 +22,8 @@ const stats = [['10+', 'years building Android'], ['100M+', 'users reached at Th
     <div class="visual" id="hero-visual">
       <div class="frame">
         <picture>
-          <source type="image/avif" srcset={`/${p.base}-400.avif 400w, /${p.base}-800.avif 800w`} sizes="(max-width: 880px) 70vw, 420px" />
-          <source type="image/webp" srcset={`/${p.base}-400.webp 400w, /${p.base}-800.webp 800w`} sizes="(max-width: 880px) 70vw, 420px" />
+          <source type="image/avif" srcset={`/${p.base}-400.avif 400w, /${p.base}-800.avif 800w`} sizes="(max-width: 880px) 92vw, 560px" />
+          <source type="image/webp" srcset={`/${p.base}-400.webp 400w, /${p.base}-800.webp 800w`} sizes="(max-width: 880px) 92vw, 560px" />
           <img src={`/${p.fallback}`} alt={p.alt} width="800" height="800" fetchpriority="high" decoding="async" />
         </picture>
       </div>
@@ -45,7 +45,7 @@ const stats = [['10+', 'years building Android'], ['100M+', 'users reached at Th
   .pill { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 var(--space-5); padding: .45rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 80%, transparent); font: 500 var(--text-xs)/1.3 var(--font-mono); color: var(--text); }
   .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: ping 2.4s var(--ease) infinite; }
   @keyframes ping { 70% { box-shadow: 0 0 0 .55rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-  .grid { z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; position: relative; }
+  .grid { z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; position: relative; }
   h1 { font-size: var(--text-hero); letter-spacing: -.045em; margin-bottom: .3em; }
   .lede { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--muted); max-width: 38ch; }
   .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: var(--space-5) var(--space-6); }
@@ -53,12 +53,22 @@ const stats = [['10+', 'years building Android'], ['100M+', 'users reached at Th
   .stats div { border-inline-start: 2px solid var(--accent); padding-inline-start: .9rem; }
   dt { font: 700 clamp(1.5rem, 3vw, 2.1rem) var(--font-display); letter-spacing: -.02em; }
   dd { margin: 0; color: var(--muted); font-size: .85rem; max-width: 16ch; line-height: 1.35; }
-  .visual { position: relative; justify-self: center; width: min(100%, 26.25rem); }
-  .frame { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent), 0 30px 80px -30px rgba(0,0,0,.6); }
+  .visual { position: relative; justify-self: center; width: min(100%, 35rem); }
+  .frame { aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent), 0 30px 80px -30px rgba(0,0,0,.6); }
   .frame img { width: 100%; height: 100%; object-fit: cover; }
   .frame { transition: opacity .5s var(--ease); }
   #hero-canvas { position: absolute; inset: -8% -22%; width: 144%; height: 116%; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); }
   .visual:global(.three-on) .frame { opacity: 0; }
   .visual:global(.three-on) #hero-canvas { opacity: 1; }
-  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } .visual { order: -1; width: min(70%, 20rem); } .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; } dd { font-size: .78rem; } }
+
+  /* Animation around the photo: soft spinning halo */
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .visual::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; padding: 5px; z-index: 0; pointer-events: none;
+    background: conic-gradient(from var(--a), var(--accent), transparent 25%, var(--accent-2) 50%, transparent 75%, var(--accent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: ringspin 6s linear infinite; }
+  @keyframes ringspin { to { --a: 360deg; } }
+  .frame { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { .visual::before { animation: none; } }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } .visual { order: -1; width: min(100%, 28rem); } .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; } dd { font-size: .78rem; } }
 </style>
