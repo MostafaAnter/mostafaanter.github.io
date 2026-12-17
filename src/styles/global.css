@@ -24,12 +24,13 @@ section { padding-block: clamp(4rem, 9vw, 8rem); }
 .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.08); }
-.chip { font: 500 .8rem/1 var(--font-mono); padding: .45rem .7rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); white-space: nowrap; }
+.chip { font: 500 .8rem/1 var(--font-mono); padding: .45rem .7rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); white-space: nowrap; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 400px) { .chip { white-space: normal; line-height: 1.25; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
 
 /* Motion: initial hidden states exist only while html.motion-ok is set (see Base.astro + motion.ts) */
-html.motion-ok [data-reveal], html.motion-ok [data-hero] { opacity: 0; transform: translateY(28px); }
+html.motion-ok [data-reveal], html.motion-ok [data-hero] { opacity: 0; transform: translateY(16px); }
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 .cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; border-radius: 50%; opacity: 0; will-change: transform; }
 .cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--accent); }

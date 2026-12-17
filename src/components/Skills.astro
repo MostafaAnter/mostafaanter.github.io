@@ -29,7 +29,7 @@ import { skills } from '../lib/content';
   .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4); }
   .group { padding: var(--space-5); transition: border-color var(--dur), transform var(--dur) var(--ease); }
   .group:hover { border-color: var(--accent); transform: translateY(-3px); }
-  h3 { font: 500 var(--text-xs) var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-4); }
+  h3 { font: 600 var(--text-xs) var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--label); margin-bottom: var(--space-4); }
   .group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; max-width: none; }
   @media (max-width: 880px) { .top { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 420px) { .top { grid-template-columns: 1fr; } .tile { min-height: 6rem; } }

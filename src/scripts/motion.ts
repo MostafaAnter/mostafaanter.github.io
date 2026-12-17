@@ -30,8 +30,8 @@ async function init() {
 
   // Section reveals
   ScrollTrigger.batch('[data-reveal]', {
-    start: 'top 90%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
+    start: 'top 108%', once: true, // begins just before the element scrolls into view
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', stagger: 0.04, overwrite: true }),
   });
 
   // Timeline line draws with scroll
