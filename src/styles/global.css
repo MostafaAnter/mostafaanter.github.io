@@ -39,3 +39,20 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .cursor-on .cursor-dot, .cursor-on .cursor-ring { opacity: 1; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 html:has(dialog[open]) { overflow: hidden; }
+
+/* Expander: big, obviously clickable <details> toggle (used for "earlier roles" and the project archive) */
+.expander { margin-top: var(--space-6); }
+.expander > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); width: 100%; padding: 1.1rem 1.25rem 1.1rem 1.6rem; border: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); cursor: pointer; transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur) var(--ease); }
+.expander > summary::-webkit-details-marker { display: none; }
+.expander > summary:hover { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); transform: translateY(-2px); }
+.expander .text { display: grid; gap: .3rem; min-width: 0; }
+.expander strong { font: 700 var(--text-lg) var(--font-display); letter-spacing: -.01em; }
+.expander .opened { display: none; } .expander[open] .opened { display: inline; } .expander[open] .closed { display: none; }
+.expander .sub { color: var(--muted); font-size: var(--text-sm); }
+.expander .chev { flex: none; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); transition: transform var(--dur) var(--ease); animation: nudge 2.4s var(--ease) 1.2s 3; }
+.expander > summary:hover .chev { transform: translateY(3px); }
+.expander[open] .chev { transform: rotate(180deg); animation: none; }
+.expander[open] > summary:hover .chev { transform: rotate(180deg) translateY(3px); }
+@keyframes nudge { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 5px; } }
+@media (prefers-reduced-motion: reduce) { .expander .chev { animation: none; } }
+@media (max-width: 560px) { .expander > summary { padding: 1rem; } .expander .chev { width: 2.6rem; height: 2.6rem; } }

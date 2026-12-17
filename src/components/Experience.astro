@@ -3,25 +3,25 @@ import { experience } from '../lib/content';
 import RoleList from './RoleList.astro';
 const recent = experience.roles.slice(0, 4);
 const earlier = experience.roles.slice(4);
+const companies = [...new Set(earlier.map((r) => r.company))];
 ---
 <section id="experience" aria-labelledby="exp-h">
   <div class="wrap">
     <span class="eyebrow" data-reveal>Experience</span>
     <h2 class="h2" id="exp-h" data-reveal>A decade across product teams and continents.</h2>
     <RoleList roles={recent} animateLine />
-    <details class="earlier">
-      <summary><span>Earlier roles</span><span class="count">{earlier.length} more · 2014 – 2021</span></summary>
+    <details class="expander">
+      <summary>
+        <span class="text">
+          <strong><span class="closed">Show {earlier.length} earlier roles</span><span class="opened">Hide earlier roles</span></strong>
+          <span class="sub">{companies.join(' · ')} · 2014 – 2021</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
       <RoleList roles={earlier} />
     </details>
   </div>
 </section>
 <style>
-  .earlier { margin-top: var(--space-6); }
-  summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-4); min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-weight: 600; transition: border-color var(--dur-fast); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; font: 600 1.2rem/1 var(--font-mono); color: var(--accent-text); transition: transform var(--dur) var(--ease); }
-  details[open] > summary::after { transform: rotate(45deg); }
-  summary:hover { border-color: var(--accent); }
-  .count { font: 500 var(--text-xs) var(--font-mono); color: var(--muted); }
   details > :global(.timeline) { margin-top: var(--space-6); }
 </style>

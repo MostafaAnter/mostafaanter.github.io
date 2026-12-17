@@ -38,8 +38,14 @@ const f = (c: F, k: string) => (c as unknown as Record<string, string | null>)[k
       ))}
     </ul>
 
-    <details class="archive">
-      <summary><span>Archive 2014 – 2021</span><span class="count">{projects.length} apps · freelance and learning projects</span></summary>
+    <details class="archive expander">
+      <summary>
+        <span class="text">
+          <strong><span class="closed">Show all {projects.length} archive projects</span><span class="opened">Hide archive</span></strong>
+          <span class="sub">Freelance apps and Udacity learning projects · 2014 – 2021</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
       <p class="intro">Independent work written up on <a href="https://mostafa-anter-portfolio.blogspot.com/" target="_blank" rel="noopener noreferrer">my blog<span class="sr-only"> (opens in a new tab)</span></a>. Many of these apps have since left the Play Store, so each card links to its write-up.</p>
       <div class="filters" role="group" aria-label="Filter archive projects">
         {groups.map(([g, label], i) => <button type="button" class="filter" data-filter={g} aria-pressed={i === 0 ? 'true' : 'false'}>{label} <span>{count(g)}</span></button>)}
@@ -83,12 +89,6 @@ const f = (c: F, k: string) => (c as unknown as Record<string, string | null>)[k
   .note { font: 500 var(--text-xs) var(--font-mono); color: var(--muted); }
 
   .archive { margin-top: var(--space-5); }
-  summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-4); min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-weight: 600; transition: border-color var(--dur-fast); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; font: 600 1.2rem/1 var(--font-mono); color: var(--accent-text); transition: transform var(--dur) var(--ease); }
-  details[open] > summary::after { transform: rotate(45deg); }
-  summary:hover { border-color: var(--accent); }
-  .count { font: 500 var(--text-xs) var(--font-mono); color: var(--muted); }
   .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: var(--space-5) 0 var(--space-4); }
   .filter { padding: .6rem 1rem; min-height: 2.75rem; border-radius: 999px; background: transparent; border: 1px solid var(--line); font-weight: 500; transition: all var(--dur-fast); }
   .filter span { font: 500 .75rem var(--font-mono); color: var(--muted); margin-inline-start: .35rem; }
