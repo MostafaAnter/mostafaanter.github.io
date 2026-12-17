@@ -20,8 +20,8 @@ Read this file first. It holds every decision made so far so edits stay consiste
 
 ## 2. Stack
 
-Astro 5 + TypeScript (static output) · vanilla Three.js (3D hero, built) · GSAP + Lenis (motion, built) · sharp (images) · Fontsource (self-hosted Space Grotesk, Inter, JetBrains Mono).
-Vanilla Three was chosen over React Three Fiber to avoid shipping React for one scene.
+Astro 5 + TypeScript (static output) · vanilla Three.js (3D hero, built but currently DISABLED, see section 8) · GSAP + Lenis (motion, built) · sharp (images) · Fontsource (self-hosted Space Grotesk, Inter, JetBrains Mono).
+Vanilla Three was chosen over React Three Fiber to avoid shipping React for one scene. Fonts in use: Space Grotesk (display), Inter, JetBrains Mono.
 
 Design direction: **"Signal"** — dark by default, near-black `#0B0F14`, mint accent `#3DDC84`, light theme supported. **Theme default:** a saved choice (`localStorage`) wins, otherwise it follows the system (`prefers-color-scheme`); with no preference it is dark. **One accent only:** green. The old blue secondary is now neutral grey (`--accent-2`); small caps labels use `--label` (brighter than `--muted`). Tokens live in `src/styles/tokens.css`. (A light "Daylight" redesign was tried on 2026-12-17 and rejected by the owner; do not redo it.)
 
