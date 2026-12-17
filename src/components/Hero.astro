@@ -22,8 +22,8 @@ const stats = [['10+', 'years building Android'], ['100M+', 'users reached at Th
     <div class="visual" id="hero-visual">
       <div class="frame">
         <picture>
-          <source type="image/avif" srcset={`/${p.base}-400.avif 400w, /${p.base}-800.avif 800w`} sizes="(max-width: 880px) 92vw, 560px" />
-          <source type="image/webp" srcset={`/${p.base}-400.webp 400w, /${p.base}-800.webp 800w`} sizes="(max-width: 880px) 92vw, 560px" />
+          <source type="image/avif" srcset={`/${p.base}-400.avif 400w, /${p.base}-800.avif 800w`} sizes="(max-width: 880px) 220px, 560px" />
+          <source type="image/webp" srcset={`/${p.base}-400.webp 400w, /${p.base}-800.webp 800w`} sizes="(max-width: 880px) 220px, 560px" />
           <img src={`/${p.fallback}`} alt={p.alt} width="800" height="800" fetchpriority="high" decoding="async" />
         </picture>
       </div>
@@ -70,5 +70,17 @@ const stats = [['10+', 'years building Android'], ['100M+', 'users reached at Th
   @keyframes ringspin { to { --a: 360deg; } }
   .frame { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .visual::before { animation: none; } }
-  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } .visual { order: -1; width: min(100%, 28rem); } .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; } dd { font-size: .78rem; } }
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; gap: var(--space-5); }
+    /* phone: small photo on top so name, role and buttons fit on the first screen */
+    .hero { min-height: auto; padding-top: calc(var(--nav-h) + 1rem); padding-bottom: var(--space-7); }
+    .visual { order: -1; width: min(44vw, 10.5rem); }
+    .frame { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 8%, transparent), 0 16px 40px -20px rgba(0,0,0,.6); }
+    .visual::before { inset: -8px; padding: 3px; }
+    .pill { margin-bottom: var(--space-3); }
+    h1 { font-size: clamp(2.8rem, 15vw, 4rem); margin-bottom: .25em; }
+    .lede { font-size: 1.02rem; }
+    .cta { margin-block: var(--space-4) var(--space-5); }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; } dd { font-size: .78rem; }
+  }
 </style>

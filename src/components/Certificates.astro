@@ -56,7 +56,10 @@ const cats = ['All', ...new Set(items.map((i) => i.category))];
   .cert:hover { border-color: var(--accent); transform: translateY(-3px); }
   .cert[hidden] { display: none; }
   .thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--surface-2); overflow: hidden; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease), filter .3s var(--ease); }
+  /* bright white scans are softened on the dark theme; full brightness on hover/focus and in the viewer */
+  :global([data-theme='dark']) .thumb img { filter: brightness(.85); }
+  :global([data-theme='dark']) button.thumb:hover img, :global([data-theme='dark']) button.thumb:focus-visible img { filter: none; }
   button.thumb:hover img { transform: scale(1.05); }
   .zoom { position: absolute; inset-inline-end: .7rem; bottom: .7rem; background: var(--accent); color: var(--accent-ink); font: 600 .75rem var(--font-mono); padding: .35rem .7rem; border-radius: 999px; opacity: 0; transition: opacity .2s; }
   button.thumb:hover .zoom, button.thumb:focus-visible .zoom { opacity: 1; }
