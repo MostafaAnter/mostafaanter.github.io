@@ -14,8 +14,25 @@ const rows = [
   ['Stack Overflow', 'mostafa-anter', links.stackoverflow],
   ['X / Twitter', '@mostafa_3nter', links.twitter],
 ] as const;
+
+// Decorative blurred CI config behind the contact section (generic example, not from any employer).
+const k = (t: string) => `<i class="k">${t}</i>`, v = (t: string) => `<i class="t">${t}</i>`, c = (t: string) => `<i class="c">${t}</i>`;
+const ci = [
+  `${k('name')}: ${v('Android CI')}`,
+  `${k('on')}: [${v('push')}, ${v('pull_request')}]`,
+  `${k('jobs')}:`,
+  `  ${k('build')}:`,
+  `    ${k('runs-on')}: ${v('ubuntu-latest')}`,
+  `    ${k('steps')}:`,
+  `      - ${k('uses')}: ${v('actions/checkout@v4')}`,
+  `      - ${k('uses')}: ${v('actions/setup-java@v4')}`,
+  `      - ${k('run')}: ${v('./gradlew ktlintCheck detekt')}`,
+  `      - ${k('run')}: ${v('./gradlew testDebugUnitTest')}`,
+  `      - ${k('run')}: ${v('./gradlew bundleRelease')}`,
+].join('\n');
 ---
 <section id="contact" aria-labelledby="contact-h">
+  <div class="code-bg" aria-hidden="true"><pre><code set:html={ci} /></pre></div>
   <div class="wrap">
     <span class="eyebrow" data-reveal>Contact</span>
     <h2 class="h2" id="contact-h" data-reveal>Let’s build something great together.</h2>
@@ -55,6 +72,14 @@ const rows = [
   </div>
 </section>
 <style>
+  #contact { position: relative; overflow: hidden; }
+  #contact > .wrap { position: relative; z-index: 1; }
+  /* Blurred code bookend (same treatment as the hero), top-right where the section is empty */
+  .code-bg { position: absolute; top: 0; right: 0; width: 42%; height: 25rem; z-index: 0; pointer-events: none; opacity: .9; filter: blur(2.2px);
+    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 55% 45%, #000 45%, transparent 95%); mask-image: radial-gradient(ellipse 90% 90% at 55% 45%, #000 45%, transparent 95%); }
+  .code-bg pre { margin: 0; padding: 3.5rem 0 0 1rem; font: 500 .95rem/1.8 var(--font-mono); color: color-mix(in srgb, var(--muted) 75%, transparent); white-space: pre; }
+  .code-bg :global(i) { font-style: normal; } .code-bg :global(.k) { color: var(--accent-text); } .code-bg :global(.t) { color: var(--text); } .code-bg :global(.c) { color: var(--muted); }
+  @media (max-width: 880px) { .code-bg { display: none; } }
   .lede { color: var(--muted); max-width: 52ch; margin-top: var(--space-4); font-size: var(--text-lg); }
   .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: var(--space-6) 0 var(--space-7); }
   .layout { display: grid; gap: var(--space-7); }
