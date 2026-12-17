@@ -15,10 +15,12 @@ async function variants(input, base, widths, opts = {}) {
     return p;
   };
   const meta = await pipeline().toBuffer().then((b) => sharp(b).metadata());
-  for (const w of widths) {
-    if (w > meta.width) continue; // never upscale
+  for (const wanted of widths) {
+    // never upscale; the 1800 lightbox size falls back to the source's native width
+    if (wanted > meta.width && wanted !== 1800) continue;
+    const w = Math.min(wanted, meta.width);
     for (const [fmt, o] of [['avif', { quality: 55, effort: 6 }], ['webp', { quality: 78 }]]) {
-      await pipeline().resize({ width: w })[fmt](o).toFile(`${base}-${w}.${fmt}`);
+      await pipeline().resize({ width: w })[fmt](o).toFile(`${base}-${wanted}.${fmt}`);
     }
   }
   return meta;
@@ -36,6 +38,9 @@ const certs = [
   ['udacity-android-nanodegree', src('work/nd.png')],
   ['microsoft-github-copilot', src('work/ms.png'), { crop: { left: 170, top: 770, width: 3310, height: 1710 } }],
   // Launchpad photo: crop away the folded corners / table edge, no rotation needed (<0.3 deg tilt)
+  ['microsoft-applied-skills-copilot', src('work/ms-applied.png')],
+  ['udemy-cicd-android', src('originals/udemy-cicd.jpg')],
+  ['coursera-swift5-ios', src('originals/swift5-coursera.jpeg'), { crop: { left: 322, top: 0, width: 1164, height: 928 } }],
   ['mal-study-group-leader', src('originals/study group leader.jpg'), { crop: { left: 130, top: 40, width: 3220, height: 2200 } }],
 ];
 for (const [name, file, opts] of certs) await variants(file, out(`certs/${name}`), [480, 1800], opts);
