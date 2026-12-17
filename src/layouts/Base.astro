@@ -11,7 +11,7 @@ interface Props { title?: string; description?: string }
 const title = Astro.props.title ?? `${profile.name} — ${profile.role}`;
 const description = Astro.props.description ?? 'Senior Android Engineer and Technical Lead with 10+ years building scalable apps for 100M+ users. Kotlin, Jetpack Compose, clean architecture and CI/CD.';
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL('/og.png?v=2', Astro.site).href; // ?v= busts social-network image caches; bump it when og.png changes
+const og = new URL('/og.png?v=3', Astro.site).href; // ?v= busts social-network image caches; bump it when og.png changes
 const site = Astro.site!.href;
 const graph = {
   '@context': 'https://schema.org',
