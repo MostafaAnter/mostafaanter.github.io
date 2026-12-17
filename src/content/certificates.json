@@ -15,12 +15,14 @@
     },
     {
       "id": "applied-skills-copilot",
-      "title": "Applied Skills: Accelerate app development by using GitHub Copilot",
+      "title": "Applied Skills: Accelerate AI-assisted development by using GitHub Copilot",
       "issuer": "Microsoft",
       "category": "AI",
-      "date": "2025",
+      "date": "2025-08-26",
       "file": null,
-      "source": "resume + LinkedIn"
+      "source": "Microsoft Learn credential page",
+      "credentialId": "3B991A386D94A6A9",
+      "image": "certs/microsoft-applied-skills-copilot"
     },
     {
       "id": "android-nanodegree",
@@ -45,19 +47,23 @@
       "title": "Master CI/CD for Android Developers",
       "issuer": "Udemy",
       "category": "Engineering",
-      "date": "2020",
+      "date": "2020-10-31",
       "file": null,
-      "source": "resume + LinkedIn"
+      "source": "Udemy certificate of completion (7 hours)",
+      "credentialId": "UC-3b8da84c-5163-43eb-a6e0-1122838826dc",
+      "verify": "https://ude.my/UC-3b8da84c-5163-43eb-a6e0-1122838826dc",
+      "image": "certs/udemy-cicd-android"
     },
     {
       "id": "swift5",
       "title": "Swift 5 iOS Application Developer Specialization",
-      "issuer": "Listed on LinkedIn",
+      "issuer": "LearnQuest (via Coursera)",
       "category": "iOS",
-      "date": null,
+      "date": "2020-03-02",
       "file": null,
-      "source": "LinkedIn only - issuer and date unknown",
-      "_todo": "Issuer and date unknown (LinkedIn lists the title only). Do NOT invent a date: Swift 5 shipped in 2019. Replace 'Listed on LinkedIn' with the real issuer and add 'date' when known."
+      "source": "Coursera certificate",
+      "verify": "https://coursera.org/verify/specialization/5N4F793X2GCN",
+      "image": "certs/coursera-swift5-ios"
     }
   ]
 }
