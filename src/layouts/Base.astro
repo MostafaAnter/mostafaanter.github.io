@@ -11,7 +11,7 @@ interface Props { title?: string; description?: string }
 const title = Astro.props.title ?? `${profile.name} — ${profile.role}`;
 const description = Astro.props.description ?? 'Senior Android Engineer and Technical Lead with 10+ years building scalable apps for 100M+ users. Kotlin, Jetpack Compose, clean architecture and CI/CD.';
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL('/og.jpg?v=4', Astro.site).href; // ?v= busts social-network image caches; bump it when og.jpg changes
+const og = new URL('/og-v4.jpg', Astro.site).href; // the version is in the filename (no query string: WhatsApp can be picky); rename the file to bust caches
 const site = Astro.site!.href;
 const graph = {
   '@context': 'https://schema.org',
