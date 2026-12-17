@@ -20,8 +20,8 @@ Read this file first. It holds every decision made so far so edits stay consiste
 
 ## 2. Stack
 
-Astro 5 + TypeScript (static output) · vanilla Three.js (3D hero, built but currently DISABLED, see section 8) · GSAP + Lenis (motion, built) · sharp (images) · Fontsource (self-hosted Space Grotesk, Inter, JetBrains Mono).
-Vanilla Three was chosen over React Three Fiber to avoid shipping React for one scene. Fonts in use: Space Grotesk (display), Inter, JetBrains Mono.
+Astro 5 + TypeScript (static output) · (3D hero removed 2026-12-17, see section 8; `three` is no longer a dependency) · GSAP + Lenis (motion, built) · sharp (images) · Fontsource (self-hosted Space Grotesk, Inter, JetBrains Mono).
+Fonts in use: Space Grotesk (display), Inter, JetBrains Mono.
 
 Design direction: **"Signal"** — dark by default, near-black `#0B0F14`, mint accent `#3DDC84`, light theme supported. **Theme default:** a saved choice (`localStorage`) wins, otherwise it follows the system (`prefers-color-scheme`); with no preference it is dark. **One accent only:** green. The old blue secondary is now neutral grey (`--accent-2`); small caps labels use `--label` (brighter than `--muted`). Tokens live in `src/styles/tokens.css`. (A light "Daylight" redesign was tried on 2026-12-17 and rejected by the owner; do not redo it.)
 
@@ -64,7 +64,7 @@ assets/                    original source media (GIT-IGNORED, large). Originals
 - `public/contact/index.html` — the old "Secret News Club" contact page (EmailJS form). May be linked from an app-store listing; keep at `/contact/`.
 - `public/Mostafa_Anter_Resume.pdf` — downloadable resume (contains the phone number, approved by the owner).
 
-The repo root still has the OLD files (`index.html`, `app-ads.txt`, `contact/`). They get replaced by the Actions-built site at deploy time. Do not delete them until deploy is set up.
+The old root copies (`index.html`, `app-ads.txt`, `contact/`) were deleted on 2026-12-17; the versions in `public/` are what ships. The old `public/og.png` was deleted too (the preview is `public/og.jpg`).
 
 ## 6. How to update things
 
@@ -100,7 +100,7 @@ The repo root still has the OLD files (`index.html`, `app-ads.txt`, `contact/`).
 
 Deployed. Done: scaffold, content data, blog cache, media processing, all page sections (hero with static portrait, about + click-to-play video, experience timeline, skills, projects with filters, certificates with filter + lightbox, contact), light/dark theme, mobile menu. Tested in headless Chrome at 1440 and 390 px: no console errors, no horizontal overflow.
 
-**3D hero (DISABLED 2026-12-17):** `src/scripts/hero3d.ts` still exists but `index.astro` no longer imports it, because the owner wanted the photo big and clear (the 3D phone replaced it with a small screen). three.js is therefore not shipped. To restore: add `<script>import '../scripts/hero3d';</script>` back to `index.astro`. The hero now shows a large **circular** portrait (`.frame`, `border-radius: 50%`, 1:1, ~560 px on desktop) with a slowly rotating green/grey ring (`.visual::before`, `@property --a`, disabled under reduced motion). On phones (<= 880 px) the photo is small (`min(44vw, 10.5rem)`) and sits above the name so name, role and buttons fit the first screen. A robots-and-phones orbit animation was tried and removed on request (owner: "looks funny"); do not re-add.
+**3D hero (REMOVED 2026-12-17):** the owner wanted the photo big and clear (the 3D phone replaced it with a small screen). `src/scripts/hero3d.ts`, the `#hero-canvas` element and the `three` / `@types/three` packages were deleted. To restore, recover the file from git history (`git log --diff-filter=D --oneline -- src/scripts/hero3d.ts`), reinstall `three`, and re-add the canvas and the script import. The hero now shows a large **circular** portrait (`.frame`, `border-radius: 50%`, 1:1, ~560 px on desktop) with a slowly rotating green/grey ring (`.visual::before`, `@property --a`, disabled under reduced motion). On phones (<= 880 px) the photo is small (`min(44vw, 10.5rem)`) and sits above the name so name, role and buttons fit the first screen. A robots-and-phones orbit animation was tried and removed on request (owner: "looks funny"); do not re-add.
 
 **Motion (done):** `src/scripts/motion.ts` (dynamic import of gsap, ScrollTrigger, lenis, about 50 KB gzipped, own chunks). Lenis smooth scroll synced to ScrollTrigger; anchor links scroll through Lenis; hero secondary items fade in; `[data-reveal]` elements reveal on scroll; the timeline line (`.timeline .line`) draws with scroll; custom cursor (dot + ring, `.cursor-*` in `global.css`) and magnetic `.btn`s only for `(hover:hover) and (pointer:fine)`. To animate a new element add `data-reveal` (below the fold) or `data-hero` (hero, never on the h1 or portrait, so LCP is unaffected). The scroll-progress line lives in `ui.ts` (runs for everyone).
 - **Gate / failsafe:** `Base.astro` adds `html.motion-ok` only when neither `prefers-reduced-motion` nor `prefers-reduced-data` is set. Reveal elements are hidden by CSS only under that class; if `window.__motionReady` is not set within 3.5 s the class is removed and everything shows. Do not put hidden initial states outside `.motion-ok`.
