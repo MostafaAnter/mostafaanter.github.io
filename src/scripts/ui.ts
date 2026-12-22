@@ -44,14 +44,61 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 links.forEach((a) => { const s = document.getElementById(a.dataset.nav!); if (s) io.observe(s); });
 
-// Click-to-load intro video (nothing downloaded until the visitor asks)
+// Click-to-load intro video (nothing downloaded until the visitor asks).
+// While it plays and its card scrolls out of view, it floats bottom-right as a mini player (close / back-to-card buttons).
 $$<HTMLElement>('[data-video]').forEach((box) => {
+  const stage = $('.stage', box) as HTMLElement | null;
+  if (!stage) return;
   $('.play', box)?.addEventListener('click', () => {
     const v = document.createElement('video');
     v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    if (box.dataset.poster) v.poster = box.dataset.poster;
     v.setAttribute('aria-label', 'Mostafa Anter introduction');
     v.innerHTML = `<source src="${box.dataset.webm}" type="video/webm; codecs=vp9,opus"><source src="${box.dataset.mp4}" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${box.dataset.captions}" default>`;
-    box.replaceChildren(v);
+    stage.replaceChildren(v);
+
+    const bar = document.createElement('div');
+    bar.className = 'mini-bar';
+    bar.innerHTML = '<button type="button" data-back aria-label="Back to the video section"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button><button type="button" data-pip aria-label="Open in picture-in-picture window"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg></button><button type="button" data-close aria-label="Close mini player"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+    stage.prepend(bar);
+
+    // Native picture-in-picture when the visitor scrolls away while playing. Browsers only allow it right after a click/tap
+    // (a few seconds), so if it is refused we fall back to the in-page mini player. The PiP button gives a guaranteed manual way.
+    const canPip = 'pictureInPictureEnabled' in document && document.pictureInPictureEnabled;
+    const pipBtn = $('[data-pip]', bar) as HTMLElement | null;
+    if (!canPip && pipBtn) pipBtn.hidden = true;
+    let visible = true, dismissed = false, autoPip = false;
+    const sync = () => {
+      const mini = !visible && !dismissed && !v.ended && document.pictureInPictureElement !== v;
+      // GSAP leaves translate(0,0) on the reveal wrapper; any transform would trap position:fixed inside the card
+      if (mini) (box.closest('[data-reveal]') as HTMLElement | null)?.style.setProperty('transform', 'none');
+      stage.classList.toggle('mini', mini);
+    };
+    const tryPip = () => {
+      if (!canPip || v.paused || v.ended || document.pictureInPictureElement) return sync();
+      v.requestPictureInPicture().then(() => { autoPip = true; sync(); }).catch(() => sync());
+    };
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible) {
+        dismissed = false;
+        if (autoPip && document.pictureInPictureElement === v) void document.exitPictureInPicture().catch(() => {});
+        autoPip = false;
+        return sync();
+      }
+      tryPip();
+    }, { threshold: 0.2 }).observe(box);
+    v.addEventListener('ended', sync);
+    v.addEventListener('play', sync);
+    v.addEventListener('enterpictureinpicture', sync);
+    v.addEventListener('leavepictureinpicture', () => { autoPip = false; sync(); });
+    // Chrome/Edge can also pop the video out by itself when the visitor switches tab or app
+    try { navigator.mediaSession.setActionHandler('enterpictureinpicture' as MediaSessionAction, () => { void v.requestPictureInPicture().catch(() => {}); }); } catch { /* not supported */ }
+    pipBtn?.addEventListener('click', () => { void v.requestPictureInPicture().then(() => { autoPip = false; }).catch(() => {}); });
+    $('[data-close]', bar)?.addEventListener('click', () => { v.pause(); dismissed = true; sync(); });
+    $('[data-back]', bar)?.addEventListener('click', () => { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('mini')) { v.pause(); dismissed = true; sync(); } });
+
     v.focus();
     void v.play().catch(() => { /* user can press play */ }); // started by the visitor's click, not autoplay
   }, { once: true });
