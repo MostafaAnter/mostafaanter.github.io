@@ -11,7 +11,7 @@ interface Props { title?: string; description?: string }
 const title = Astro.props.title ?? `${profile.name} — ${profile.role}`;
 const description = Astro.props.description ?? 'Senior Android Engineer and Technical Lead with 10+ years building scalable apps for 100M+ users. Kotlin, Jetpack Compose, clean architecture and CI/CD.';
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL('/og-v4.jpg', Astro.site).href; // the version is in the filename (no query string: WhatsApp can be picky); rename the file to bust caches
+const og = new URL('/og-v5.jpg', Astro.site).href; // the version is in the filename (no query string: WhatsApp can be picky); rename the file to bust caches
 const site = Astro.site!.href;
 const graph = {
   '@context': 'https://schema.org',
@@ -57,10 +57,10 @@ const gc = profile.analytics?.goatcounter; // empty = no analytics script
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
-    <link rel="icon" href="/favicon-32x32.png?v=3" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-16x16.png?v=3" type="image/png" sizes="16x16" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16x16.png?v=4" type="image/png" sizes="16x16" />
+    <link rel="icon" href="/favicon.ico?v=4" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="preload" as="font" type="font/woff2" href={sgUrl} crossorigin />

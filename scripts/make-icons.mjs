@@ -6,11 +6,11 @@ const SRC = new URL('../public/img/portrait.jpg', import.meta.url).pathname;
 // Square crop around the face (portrait is 800x800, face centred near x=400,y=340)
 const crop = (size, cx = 400, cy = 340) => sharp(SRC).extract({ left: Math.max(0, Math.min(800 - size, Math.round(cx - size / 2))), top: Math.max(0, Math.min(800 - size, Math.round(cy - size / 2))), width: size, height: size });
 const circle = (n) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}"><circle cx="${n / 2}" cy="${n / 2}" r="${n / 2}"/></svg>`);
-const round = async (n, size = 520) => crop(size, 400, 380).resize(n, n).composite([{ input: circle(n), blend: 'dest-in' }]).png({ compressionLevel: 9 }).toBuffer();
-const square = (n, size) => crop(size, 400, 350).resize(n, n).png({ compressionLevel: 9 }).toBuffer();
+const round = async (n, size = 520) => crop(size, 400, 430).resize(n, n).composite([{ input: circle(n), blend: 'dest-in' }]).png({ compressionLevel: 9 }).toBuffer();
+const square = (n, size) => crop(size, 400, 430).resize(n, n).png({ compressionLevel: 9 }).toBuffer();
 
 // tabs: tight circular crop on the face so it stays recognisable at 16 px
-const tab = (n) => round(n, 700); // wide crop: whole head + hair + shoulders, so the face reads at 16 px
+const tab = (n) => round(n, 640); // wide crop: whole head + hair + shoulders, so the face reads at 16 px
 await writeFile(out('favicon-16x16.png'), await tab(16));
 await writeFile(out('favicon-32x32.png'), await tab(32));
 const p64 = (await tab(64)).toString('base64');

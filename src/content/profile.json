@@ -36,9 +36,9 @@
     "mp4": "media/intro.mp4",
     "poster": "media/intro-poster",
     "captions": "media/intro.en.vtt",
-    "duration": 117,
-    "aspect": "680/720",
-    "note": "Cropped from 1080x720 original to remove editor watermark; captions corrected from ASR"
+    "duration": 79,
+    "aspect": "720/900",
+    "note": "Recorded 2026-12-21 (portrait). Pauses trimmed, background replaced, color graded (BT.709), captions corrected from ASR"
   },
   "portrait": {
     "base": "img/portrait",
